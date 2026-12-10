@@ -1,0 +1,192 @@
+Return-Path: <will@chai-research.com>
+X-Original-To: n0ir.security@proton.me
+Delivered-To: n0ir.security@proton.me
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48]) (using
+ TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+  key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA512) (No
+ client certificate requested) by mailin042.protonmail.ch (Postfix) with ESMTPS id
+ 4jQRq32k9Pz40 for <n0ir.security@proton.me>; Thu, 12 Nov 2026 17:15:27 +0000 (UTC)
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-717034b331dso2740556eaf.2
+        for <n0ir.security@proton.me>; Thu, 12 Nov 2026 09:15:27 -0800 (PST)
+Authentication-Results: mail.protonmail.ch; dmarc=pass (p=reject dis=none)
+ header.from=chai-research.com
+Authentication-Results: mail.protonmail.ch; spf=pass smtp.mailfrom=chai-research.com
+Authentication-Results: mail.protonmail.ch; arc=pass smtp.remote-ip=209.85.161.48
+ arc.chain=:google.com
+Authentication-Results: mail.protonmail.ch; dkim=pass (2048-bit key)
+ header.d=chai-research.com header.i=@chai-research.com header.b="Guxffg+C"
+Arc-Seal: i=1; a=rsa-sha256; t=1794503727; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eiV+NFj2nNS/HvLcUp0I2GnjA7LbNnreLRDODvitrnppY49vkEDkhbomh+pUaaMJ44
+         1asSE//75DN1O7LytwWtoX3iNHBaxcdTtXZ3DLITpSYTUmi9BPENA1daKQKoRC2gzzhC
+         fwiNHIyQ7x80oNUA6+Af+2HYkz88x1scipGQc8X4aMxpS1tU4wtQ9foejDNjI18hswRc
+         E3fKv6V0bbnQADzwZDvLRi9BRjxmZoPOCPki1T87rqKyvU6SBrT366VacNl5VYN0/+Dk
+         38FC9Ftqpzu48UisijcfWFLWmqN0/c7zE8N8b4huc9lA99UZs8UMmFyFUG+Ihi2fe75D
+         NBoQ==
+Arc-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=lOX9UrGJ7C6xqNNZycPtOF8y4hqcwJVOZK59g3X3GlQ=;
+        fh=FHrYMPGqSew5CVbag5C1jExqzV5yA5worrt2e4cX/rY=;
+        b=cgG+jNDTarFOL2KBfWdaPqqbwDkCnFm0eXYnP64JpUCdmvzCtzqiW5h9OSJzMaWd7u
+         kiFvDC7bkUofCbbZTA9pPK6mOWY/mC2W7bekieRSeMcivdfgqvmDy8rI0BEM3Ey3nPgK
+         NNPebQ/XlnSC4+GLsThvkCeylrJh6cyUR8cWXZl5B3AGI2E8VPq7Ag0A6XrgzQHvZxIh
+         5v8pylFBZG1dnhh8KRa28x/XLZur9TiNoEkmhE6bFnwbCJJR40UIGNgaQVvyja4FPArx
+         q8+qI3wxUHqFu7ZaPIP6lDoQ5tmauFGE41l+qgXzzqUVNTDZCxI85czpU4mxgXUpOlta
+         85Mw==;
+        darn=proton.me
+Arc-Authentication-Results: i=1; mx.google.com; arc=none
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chai-research.com; s=google; t=1794503727; x=1795108527; darn=proton.me;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:in-reply-to:references:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lOX9UrGJ7C6xqNNZycPtOF8y4hqcwJVOZK59g3X3GlQ=;
+        b=Guxffg+CyrYl9If1nC6SjroN0X7fca1JGq7nxCGlIg7JNYLchGPjxZgMUkCwtaejBD
+         aoYyvPdOzMp7P6pP1y3OMl2hbYbs+yPek6v0JrmBtaMLEmHOQhhTlIQChRiNsV6vJfu+
+         NpeFqiGPT8LkAzx5/M8n98wdHc9fhZuGuWJt8oeGIXLPgg4N+4Yrs0JfKL2Ebd5/7uZA
+         M2+nSJUn4rTjBwAPR8P1eO6C8VGJeiWEwWKzBycMBDor+saj51I+bjYLvKVo0mQ5stzX
+         B+gdOGJCeckWjHiSHX8owF06f1+lhHkpW06YypqXIR4s2I0869B7nbIwyYeFK33vYxd8
+         Mrlg==
+X-Google-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1794503727; x=1795108527;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lOX9UrGJ7C6xqNNZycPtOF8y4hqcwJVOZK59g3X3GlQ=;
+        b=SjKMAGg77f0/QNAd3w1ksgHX/Kgz4gpzzSSWYMcQg+LHeZEJP2Vf2sRHcHLgQ37dbE
+         V+gf7GnR3IopsGSjjkoPVDloZaLf/GxDXjV5DrWIhPL8SzdTU+B6eMPu17bZ32/hbDAj
+         vfX3OMlZtB75BwXCDcKWQSOD7w7N2FoVV1v8VDPsywB34gEhlCoG1LJl0JXYpM2ydarq
+         TFaFrjU+d4Wdihgw54j2/TvgEJ4sia1OHRYWQh8Vgl5VfaQJb6JsEG7eSx6dERerZOTM
+         JZNRv+wUw085OnjIpSaPDsoRius38jhj/8ccI1YPyJliBC/75S1ChhogIu21RfQStek2
+         D6yQ==
+X-Gm-Message-State: APuU4Z8Pm/93huPTpvNvzUopOGKskpbMDvYAousucyOC1xubVlMzBg2s
+ M6vENpYRcsRGP5JRA8Vs6znk5rANhdsTREgH/MpcLsd3qqXIiMf9UqSlwK66GnWS/U2JLRIJD4W
+ yuC3XZ0kIOtNhCrx+AmHNXk/BpMrvLDmt4Eg4kaaWHjxDAhl9OT5r1Bs=
+X-Gm-Gg: AYBFou3teEvT7MzCErb/Lac/jVd9DWrNh/vYxSWCuqXRQN0vXzcekem0aceOb54q0qI
+ JTYBrLD3FcxMd6A3buknlprZ3CVrWuiuQSsjUSUvgh9OaOWzluvX5w/8EAZImAqZgHt8uqzIAv6
+ ovrnbiag3N9mEk/7JvM+oziVZNkVfBZaihLciet+/JVoHgKTUxBjb89doA1ULB1Ugu4TqK3MK9E
+ GbOtW6+QOQBoqrn8K4ndLnFyOavF8J0/MwC5gJzg+Qw34/KK9CO4cjB51MGlZbBV0RiUQaciq8r
+ ZrcDVWm8H3BNu8iWbJbVZtxUmzUFUv7mAaGXqr00FOPC+o9jx0rZl4tMDceaL+oj8nbF5hKg2wG
+ DD0wNZWRTInIJIy/5/I32+9Zg4aGDcqppdxCWxjznSHlnJd+QIF+glnHaVtazo5RoakK5b1/MPF
+ 20rEcJaUfW0NEErasSDjVcEbmVuEyT8BDwjFBdwEhr8cQpSBo8TRSqeUxHwdIhul1Ouy/xRKGH/ v6U8bmfjbZI
+X-Received: by 2002:a05:6820:858a:20b0:717:da:ba41 with SMTP id
+ 006d021491bc7-719178602cbmr2977127eaf.28.1794503726648; Thu, 12 Nov 2026 09:15:26 -0800
+ (PST)
+Mime-Version: 1.0
+References: <CAFXSaC27Sv8qPqPmcGn9DS2hDidzZhqi9OuKYjAVBPYy+_KjYA@mail.gmail.com>
+ <zpN5NNlDQYlD0zWhRfyhrk4ppLivDW-3-ghIXEeVwYOb5qCK1gJTksRXv_AXJVy5edWJaM5XasNdIYRnP2V0s4ZVsGJNH5mbiFi18HdU3eg=@proton.me>
+ <CAFXSaC2ehdQF3ax1psYeMuWrouis4ob--pbx-XbxkCcQ2NfRsA@mail.gmail.com>
+ <pZEca3aomthOmxuYCfbd5_n_1zteOw2iqgM4hUHo2UuiiQHNNHMpgk6phyJFy4Q1II34gKUIGl-093r0lrBMsDlSSKxyeslVGwOpsSS9TVs=@proton.me>
+ <CAFXSaC2zfFbmBTpVNcypSnYjaBPu3C+TSq3cBXw4J9cwuCGncQ@mail.gmail.com>
+ <tDFS8Uc-rDX-SgLZ3PkWVSJN-kNMel3OcH6IZiNzziT7MgX8YBOGg7AHk53n41AU3DlkljrcXH0YmDxC74eP2oEYzUSIYDJbpXjaYiZyGSU=@proton.me>
+In-Reply-To: <tDFS8Uc-rDX-SgLZ3PkWVSJN-kNMel3OcH6IZiNzziT7MgX8YBOGg7AHk53n41AU3DlkljrcXH0YmDxC74eP2oEYzUSIYDJbpXjaYiZyGSU=@proton.me>
+From: William Beauchamp <will@chai-research.com>
+Date: Thu, 12 Nov 2026 09:15:15 -0800
+X-Gm-Features: AclHuK9FiOkhVA8X6pO0HbbiHoMNoMO2AZ0PxkRV6lLGQ7cV_vtr9GJJOWznioc
+Message-Id: <CAFXSaC3h-wWi9oRk+1Ts5QrCDEMf7cdnQPj_sXR8TazJFcxP1A@mail.gmail.com>
+Subject: Re: CHAI Security
+To: n0ir.security@proton.me
+Content-Type: multipart/mixed;boundary=---------------------ed6890caa492acc560e5685edf3db045
+Content-Transfer-Encoding: quoted-printable
+X-Pm-Spam: 0yezJI6cihyJeYR3pi42biOpJJvbmsCIeI1msjN3X3blJp7IjSlBITQ0iy0iOSNiwJPU
+ FzF8RUIFisAjOlISBRfT0FFJURlEDPlEViT6IwiMCilMUO0i1fJCLGZiVdfdWmW5abIy6QJyekUE9p
+ 7IjtmlIYdWlh52XWbiUJoOih3RcYt2fulmZVZ095ldWwF9Zd8Vy2IDMTMyAIsOChm1IaxWfyB3M2Xv
+ 1VsZGijoIbFWpwNDbict0AyMj1jANMETuiQHcCLtJlsYWwzNXc9lwi9mcjIwoJtLCsWlYdVG4l9FdW
+ blJRpZGfmdbb9WkiwWZiOpJRmbnhG9bd9Ct0xWdWapxd1bmtWwYZUTth12cGbiwJwLCw3NXY0WiuAj
+ ODMyAEyMj0DQMMgD00QDNjNyQJwLCw3NXY1WfzFmYSZ6I4wMCyDIMMITwwQDNDO0QQ2NDsDINIBnfp
+ d3cGdoNRvX3o3BXaNXon5WajIwoAwLjwDEMOMD25IDODNwYU4NDsDMOIJn1u9lbWYl1oiIj02FdYh2
+ s0NXaXLlNRlbmwi1cd9Vz0l2d2YigwifSPFJUR8FziIFUnOisFpbWzF8bcJHfk9WbWZiwJtOisWlYM
+ B3yy0SLDM2IUxMDwS5MdICsh1mIWafxByM3y3BXbI2isAjOmIh1x0aW0XhZXV2tkVmYGZul9tZ1l2R
+ bbIC6ulmIGdsZF0b2121LbRHpulGb3ZhV1lbCzS1NbFWs9JCbSfiwFpbWzF8bcJHfvJHciY6I0sMHy
+ nNIaQWi2IiOWY1YQzZj1DkMYFzj2EjY2M0MU3YWiTYOfX0=
+X-Pm-Origin: external
+X-Pm-Transfer-Encryption: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+X-Pm-Content-Encryption: on-delivery
+X-Pm-Spamscore: 0
+X-Pm-Spam-Action: inbox
+
+-----------------------ed6890caa492acc560e5685edf3db045
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
+
+Let me digest and loop back - thanks!
+
+On Thu, Nov 12, 2026 at 5:44=E2=80=AFAM <n0ir.security@proton.me> wrote:
+>
+> William,
+>
+> I re-tested the three areas you named. Results below.
+>
+> Core problem =E2=80=94 unauthenticated feed service.
+> Unchanged. The funnel endpoint returns 200 with 2.63 MB and no request
+> headers. /metrics on the same host is still public: 101 KB, including th=
+e
+> full internal route map.
+>
+> Line two =E2=80=94 moderation propagation.
+> Not tested. Confirming it requires an authenticated write against
+> production data, which I have not performed in this round.
+>
+> Line three =E2=80=94 storage bucket and image domain.
+> Partially changed. Anonymous listing now returns 403. Anonymous object
+> read is unchanged: a known path returns 200 with content-type text/html
+> and content-disposition inline, no token required.
+>
+> The listing layer is closed; the read layer is not. On an open bucket, l=
+isting
+> was the smaller half.
+>
+> I also spot-checked three findings outside those three. All three are
+> unchanged, including private bot reads without a token and the second
+> unauthenticated feed on production-api.
+>
+> The report contains 35 findings, not three. The items in the executive s=
+ummary
+> were the headline, not the extent.
+>
+> Two items from my earlier message remain unanswered:
+>
+> 1. A ticket reference and open date for each finding you stated was alre=
+ady
+> known. The attached findings.csv carries the fields.
+>
+> 2. A correction of the "already known" statement, or the reference that
+> supports it.
+>
+> If either cannot be answered, say so in one line and I will record it as
+> unanswered.
+>
+> One observation, stated plainly. These issues were described to me as al=
+ready
+> known. Two days later they were reported improved. The feed service and =
+the
+> storage read path are unchanged. I am not asking whether work was attemp=
+ted; the record shows that it was. I am asking what "already known"
+> referred to, and why the state on the ground still matches the original
+> report.
+>
+> Timeline, unchanged:
+>
+> Six critical findings =E2=80=94 10 December 2026.
+> Remaining findings =E2=80=94 8 February 2027.
+>
+> Absent remediation, I will publish the technical details on those dates.=
+ That
+> decision rests on the technical facts and on elapsed time only, and is
+> unrelated to whether a reward is discussed.
+>
+> On retention: the prompt corpus was collected solely to quantify the exp=
+osure
+> and has been destroyed. A SHA-256 manifest and the counts are retained a=
+s
+> evidence. No user content is held.
+>
+> I will re-verify each item as you report it closed.
+>
+> If there is a correct address for security reports, tell me and I will u=
+se it.
+>
+> N0ir
+
+-----------------------ed6890caa492acc560e5685edf3db045--

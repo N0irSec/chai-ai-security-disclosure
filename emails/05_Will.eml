@@ -1,0 +1,139 @@
+Return-Path: <will@chai-research.com>
+X-Original-To: n0ir.security@proton.me
+Delivered-To: n0ir.security@proton.me
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54]) (using
+ TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+  key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA512) (No
+ client certificate requested) by mailinosl108.protonmail.ch (Postfix) with ESMTPS id
+ 4jP82X6cY7z3j for <n0ir.security@proton.me>; Tue, 10 Nov 2026 14:20:52 +0000 (UTC)
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4a71d0c4233so831277fac.0
+        for <n0ir.security@proton.me>; Tue, 10 Nov 2026 06:20:52 -0800 (PST)
+Authentication-Results: mail.protonmail.ch; dmarc=pass (p=reject dis=none)
+ header.from=chai-research.com
+Authentication-Results: mail.protonmail.ch; spf=pass smtp.mailfrom=chai-research.com
+Authentication-Results: mail.protonmail.ch; arc=pass smtp.remote-ip=209.85.160.54
+ arc.chain=:google.com
+Authentication-Results: mail.protonmail.ch; dkim=pass (2048-bit key)
+ header.d=chai-research.com header.i=@chai-research.com header.b="MhYbyOtS"
+Arc-Seal: i=1; a=rsa-sha256; t=1794320446; cv=none;
+        d=google.com; s=arc-20260327;
+        b=neDWEZUzM+NYQVaAb5g2mQCwgxpZ8+tqjIwMxOtXc0E4PVsI+4/ZV4rzfoeAnlmp+X
+         RY9DNusoxK5Hfh7a7rVNFtr40QRIYI1aqOli71Ufs8BCtEGaGTolThhbxulUzot/LKIQ
+         +h9eVj970/yE53q75Xmt6ka5UtJUWW38LYhdOySti8M7bio2aEl6bB66q31gdNgodH3x
+         tpcYWWUl9x+7RKlZae0oKipSJLsDrvLtZU2THS1hQ9zUnUDdGFVwD2IN4NzRZ1tu4akZ
+         ifvdAYf2eFUCMYiAZxE2fKEENopxYRloFDba4InmBcIuj3O5isHGusQFMHfhOURdrhmr
+         S05A==
+Arc-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=EYaUofxDN9Mb2i3ds7s1srQ2XG1nmgFvLwKKgR+v7IM=;
+        fh=FHrYMPGqSew5CVbag5C1jExqzV5yA5worrt2e4cX/rY=;
+        b=QaVvpRub+vBKZNiI56s135lKgdUo2LCAqK60pn3uGZgoJjaWjywEMYKdDF23h/OtRA
+         dOJlGdhMGnlUIz6KaC8k/vgCqlydoly7/qEAPvXfoRV48s/al2hWQnEgulQg2qJFVmM9
+         QJPanICTuE5W3k3Vu/08B/BeLRjTfKOHZ+9Oe8dMipQU0rdaSrseaxFUvAEP67asX6XY
+         glqpdqnkhyoKIG0EhPEWAHKPsvvBtBy+HLa/kYMKhWeIkjYi3VFMI9P2B1FvM77UK1It
+         H9SOgvZ9uzOhEvllt+BIzhabqD3kDShcJ03r5dXmitGxRIJf15WNN6oYv81vRVsVDKI8
+         59qA==;
+        darn=proton.me
+Arc-Authentication-Results: i=1; mx.google.com; arc=none
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chai-research.com; s=google; t=1794320446; x=1794925246; darn=proton.me;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EYaUofxDN9Mb2i3ds7s1srQ2XG1nmgFvLwKKgR+v7IM=;
+        b=MhYbyOtSckR1kGTuHATqLfTSN8N7Ouyg4eBZ7JpbredAtSdKQK9mi6luEUUXwU7Kjb
+         3g7k7mFoZJRWnVgNoR6DZEE6GT5126gLP7c6v6+ILLfY1rLCLZG8+JCivLG6H4W33Ifr
+         DCGJmbFbu0KTbq4vwRdVwhMsgcuWXlBItg8Bd+xLQpDiUcAerDcQGKVovwLAArEO+rB4
+         hsExGz67Zj6qH6PQyUkQFJ5w8jiGEALLdx/c4VVI7pSGg550FmwrjV9JrIzPMDE1aLLa
+         /eyEJcZFefg+sKAw61uanax/y0MWpkHuXE3ySxPhbpcwKchZp4L/dB9Cl+Da/gSZij6n
+         6qTg==
+X-Google-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1794320446; x=1794925246;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EYaUofxDN9Mb2i3ds7s1srQ2XG1nmgFvLwKKgR+v7IM=;
+        b=dnxhaSJqlkvR4cXLqFbBYM9o1mSD1m98HAWKIkVx3B+aj482CkqdiYQh4LEA+RIzJ4
+         uXZjynqlKi2L+92LlPT+T+sN3bBkLWAerwIeIVtt99oLnP0TgcKAaxw2rhuK8qCkmWHZ
+         8+JzWJk1lERxu8tUAgcKPyM2p3DK6V6kDuJH8Kgds68vxaVFAy0IHjR+A8U3l7D2Y3KO
+         /BPBDyUSxfs+yyAikbbJz/MlT4qKGHLd3cuB/x21VAgKdVZMSfzOTMDxwUTJHjA8CK4P
+         gb5jl2eCljiciVUtO4y54dQO9L1xD4LtXVNwmVjrcFB6wyll5Ttrj6LDstS6BH7jOgkl
+         XHrg==
+X-Gm-Message-State: APuU4Z9F+0YRiUpWFj1rejaDopI2d1YqgEclL77TU0NLMjL6afJzWE6x
+ BDC0+C6D7I0JkZKHASBkmBADPsE6Zeu7nkLHqDV1libI7T51IrLDuyB+5qCmwaHFi2lqkD5gmAA
+ oqVU/sm8zBvJcRI+J9qHqxf+j2oSRfX+Gd3gvfChAS7a716A1/mGTD00=
+X-Gm-Gg: AYBFou0LS1FVBrQ6sciQ8UIiCMbQc7zP+Ma8OzQOOX5rkyi+zUVwIkTHvKmUzUSp2HB
+ 9LVKSSb9EswZLNYHhUeokMhUj3Y3NWLDjZXhjii5FIv7CwijkeQenTJfcD3fR0Yw0c1a385BS+b
+ Zoow33yVZ6z1xXf54ogXY/g4WYIN/pJBVJCOrJuChwIr+IYBjdHb3c3W1cpXa/+4RQKEDJ743CU
+ YcjceEkRmEC0qEzKnHmHfol71Uv3BxW1YOUKbISPnY65oHQzfZqSawnnlUW+9xI6z2/jzuk+Lbp
+ C0KTv5aXUuUz92NMPYYl6sXorTL4HANCvXjecdjkoWnmwQ59k0JV47ufK4eveOb2n72TC2vuG/K
+ kUf5onitvjRGyXmkz3yunywn3emYuh6IJTR6AAcwTSmihhnVkQgrdzxs5DrQ2cxBf7mZde4DqAs
+ rs5Sa/afH2OUMjRmOtSxlB7R3sS/Lk2kKBYiCgZGj1SeVZTRSHmGzMcKJ9BCqV4OQWRpzexAqrV CVvYxRD5Uk=
+X-Received: by 2002:a05:6870:d8d0:b0:49d:f406:92a2 with SMTP id
+ 586e51a60fabf-4ae226b25dbmr1405176fac.38.1794320445682; Tue, 10 Nov 2026 06:20:45 -0800
+ (PST)
+Mime-Version: 1.0
+References: <CAFXSaC27Sv8qPqPmcGn9DS2hDidzZhqi9OuKYjAVBPYy+_KjYA@mail.gmail.com>
+ <zpN5NNlDQYlD0zWhRfyhrk4ppLivDW-3-ghIXEeVwYOb5qCK1gJTksRXv_AXJVy5edWJaM5XasNdIYRnP2V0s4ZVsGJNH5mbiFi18HdU3eg=@proton.me>
+In-Reply-To: <zpN5NNlDQYlD0zWhRfyhrk4ppLivDW-3-ghIXEeVwYOb5qCK1gJTksRXv_AXJVy5edWJaM5XasNdIYRnP2V0s4ZVsGJNH5mbiFi18HdU3eg=@proton.me>
+From: William Beauchamp <will@chai-research.com>
+Date: Tue, 10 Nov 2026 06:20:34 -0800
+X-Gm-Features: AclHuK_NM0lGhvE5EM7hj0IyADyAHYZEh2tJSOjT7tZ-1pZnwYkr428WNTNfR8M
+Message-Id: <CAFXSaC2ehdQF3ax1psYeMuWrouis4ob--pbx-XbxkCcQ2NfRsA@mail.gmail.com>
+Subject: Re: CHAI Security
+To: n0ir.security@proton.me
+Content-Type: multipart/mixed;boundary=---------------------99d16d0acb7b0f94cf080b74e34aa70e
+X-Pm-Spam: 0yezJI6cihyJeYR3pi42biOpJJvbmsCIeI1msjN3X3blJp7IjSlBITQ0iy0iOSNiwJPU
+ FzF8RUIFisAjOlISBRfT0FFJURlEDPlEViT6IwiMCilMUO0i0xkjLCLfJViZGfWdda5Wm6IybyeQJ9
+ EUk7jpIIlmtldWY2Xh5UibWoiJOcR3hft2YmZul90ZVlW5dZ9Fwy8VdDM2IUxMDsCIOI1mhfxWa3My
+ B1vX2sGVZIojipFWbDbwN0tciyjAMNAj1uETMHciQJtLCsWlYXNzww9lcmci9owIjtCJLYlWs4VGdF
+ dl9JlbWpGRZbdmfk9WbWZiwJpOimnRbb9Ght9CdWd0xxpaW1mdbYwWttUTZ2ch1wibGwCJLXN3wi0W
+ YjOuAAxMD0zENMkz50gDMDN4QE0ODiCwNc9FztFGc2XhJUic2ujAOMADx0EzNzM5kg0MD4DQNOED0i
+ wCNFcz9l0d2f2hYd9GfphGc2cphcibmujAOMADw1ITMjM0Mg4ODwDANOgDysgDNnI1J9ubllW1YIoj
+ i0F2d2YshN0aXlXNLbRmlw1icVdz9l0d2i2gYfwSiPJFUFRz8IiUFinsObFWpz8FbHcfJ9kbWiWwZO
+ JitslWY3MyB0yLS2DIMMUDxw5SMCdsI1hImfWxaMB3yyB3X2biIAsOjhm1IaxW00hXZ2XtVVkYmuGl
+ ZZ91tlR2bCb6IluImsGZdbF20112LHbpRlubGh3VZb1Clz1SNWbsFJ9bCiSwfbFWpz8FbHcfJJvcH6
+ iIYM0HsyNnIWaiQI2OizWYYMgj05YzNGNiVY4NG1mMMNQW0iQGMfX0=
+X-Pm-Origin: external
+X-Pm-Transfer-Encryption: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+X-Pm-Content-Encryption: on-delivery
+X-Pm-Spamscore: 0
+X-Pm-Spam-Action: inbox
+
+-----------------------99d16d0acb7b0f94cf080b74e34aa70e
+Content-Type: multipart/related;boundary=---------------------c572aef71d0781f65e70be02a8eeb04f
+
+-----------------------c572aef71d0781f65e70be02a8eeb04f
+Content-Type: text/html;charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGRpdiBkaXI9Imx0ciI+SGV5IE4waXIgLSBJIGhhdmUgZm9yd2FyZGVkIHlvdSByZXBvcnQgdG8g
+b3VyIGVuZ2luZWVycywgaXQgc2VlbXMgbGlrZSB0aGVzZSBhcmUgdGhpbmdzIHRoZXkgYWxyZWFk
+eSBrbmV3IGFib3V0IC0gSSYjMzk7bSBhc2tpbmcgaWYgdGhleSB3aWxsIGZpeCB0aGVtIC8gZG8g
+YW55dGhpbmcgYWJvdXQgaXQuIElmIHRoZXkgYWN0aW9uIHRoZW0sIEkmIzM5O2xsIGdpdmUgeW91
+IGEgYm91bnR5LiBFaXRoZXIgd2F5IC0gaXQgd291bGQgYmUgaGVscGZ1bCB0byBnZXQgeW91ciBu
+YW1lIGFuZCBhZGRyZXNzIC0gYW5kIEkmIzM5O2xsIGtlZXAgeW91IHBvc3RlZC48L2Rpdj48YnI+
+PGRpdiBjbGFzcz0iZ21haWxfcXVvdGUgZ21haWxfcXVvdGVfY29udGFpbmVyIj48ZGl2IGRpcj0i
+bHRyIiBjbGFzcz0iZ21haWxfYXR0ciI+T24gTW9uLCBOb3YgOSwgMjAyNiBhdCAxMTowMuKAr0FN
+ICZsdDs8YSBocmVmPSJtYWlsdG86bjBpci5zZWN1cml0eUBwcm90b24ubWUiPm4waXIuc2VjdXJp
+dHlAcHJvdG9uLm1lPC9hPiZndDsgd3JvdGU6PGJyPjwvZGl2PjxibG9ja3F1b3RlIGNsYXNzPSJn
+bWFpbF9xdW90ZSIgc3R5bGU9Im1hcmdpbjowcHggMHB4IDBweCAwLjhleDtib3JkZXItbGVmdDox
+cHggc29saWQgcmdiKDIwNCwyMDQsMjA0KTtwYWRkaW5nLWxlZnQ6MWV4Ij48ZGl2PjxwPjxzcGFu
+PkhlbGxvIFdpbGxpYW0sPC9zcGFuPjwvcD48cD48c3Bhbj5UaGFuayB5b3UgZm9yIHRoZSBwcm9t
+cHQgcmVzcG9uc2UgYW5kIGZvciBwZXJzb25hbGx5IHJlYWNoaW5nIG91dC48L3NwYW4+PC9wPjxw
+PjxzcGFuPlBsZWFzZSBmaW5kIHRoZSBjb25zb2xpZGF0ZWQgc2VjdXJpdHkgYXNzZXNzbWVudCBy
+ZXBvcnQgYXR0YWNoZWQgdG8gdGhpcyBlbWFpbC4gSXQgZGV0YWlscyAzNSBmaW5kaW5ncyBhY3Jv
+c3MgeW91ciBpbmZyYXN0cnVjdHVyZSwgaW5jbHVkaW5nIDYgQ3JpdGljYWwgdnVsbmVyYWJpbGl0
+aWVzIChzdWNoIGFzIHRoZSB1bmF1dGhlbnRpY2F0ZWQgQ29yZVdlYXZlIGJhY2tlbmQgZHVtcCwg
+dGhlIG9wZW4gRmlyZWJhc2UgU3RvcmFnZSBidWNrZXQsIGFuZCB0aGUgbW9kZXJhdGlvbiBieXBh
+c3MgcGlwZWxpbmUpLjwvc3Bhbj48L3A+PHA+PHNwYW4+VGhlIHJlcG9ydCBjb250YWlucyBleGFj
+dCBzdGVwcyB0byByZXByb2R1Y2UsIGN1cmwgY29tbWFuZHMsIGFuZCBhIGNvbXBsZXRlIHJlbWVk
+aWF0aW9uIHJvYWRtYXAuIEFzIGFuIGV0aGljYWwgcmVzZWFyY2hlciwgSSBlbnN1cmVkIGFsbCB0
+ZXN0cyB3ZXJlIHBlcmZvcm1lZCBzYWZlbHksIGFuZCBubyBkYXRhIHdhcyBzaGFyZWQgb3IgbGVh
+a2VkLjwvc3Bhbj48L3A+PHA+PHNwYW4+SSBhbSByZWFkeSB0byBhc3Npc3QgeW91ciB0ZWFtIGlu
+IHZlcmlmeWluZyB0aGUgcGF0Y2hlcyBvbmNlIHRoZXkgYXJlIGRlcGxveWVkLjwvc3Bhbj48L3A+
+PHA+PHNwYW4+QmVzdCByZWdhcmRzLDwvc3Bhbj48L3A+PHA+PHN0cm9uZz48c3Bhbj5OMGlyPC9z
+cGFuPjwvc3Ryb25nPjwvcD48L2Rpdj48L2Jsb2NrcXVvdGU+PC9kaXY+Cg==
+-----------------------c572aef71d0781f65e70be02a8eeb04f--
+-----------------------99d16d0acb7b0f94cf080b74e34aa70e--

@@ -1,0 +1,112 @@
+Return-Path: <will@chai-research.com>
+X-Original-To: n0ir.security@proton.me
+Delivered-To: n0ir.security@proton.me
+Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+  key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA512) (No
+ client certificate requested) by mailinzur1017.protonmail.ch (Postfix) with ESMTPS id
+ 4jNcbb1ybPz9ttBM for <n0ir.security@proton.me>; Mon, 09 Nov 2026 17:44:11 +0000 (UTC)
+Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-4c5d8c7f326so440151b6e.1
+        for <n0ir.security@proton.me>; Mon, 09 Nov 2026 09:44:11 -0800 (PST)
+Authentication-Results: mail.protonmail.ch; dmarc=pass (p=reject dis=none)
+ header.from=chai-research.com
+Authentication-Results: mail.protonmail.ch; spf=pass smtp.mailfrom=chai-research.com
+Authentication-Results: mail.protonmail.ch; arc=pass smtp.remote-ip=209.85.167.178
+ arc.chain=:google.com
+Authentication-Results: mail.protonmail.ch; dkim=pass (2048-bit key)
+ header.d=chai-research.com header.i=@chai-research.com header.b="ecuChn7U"
+Arc-Seal: i=1; a=rsa-sha256; t=1794246250; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GtApFJlLq8KIfIYgd+YLUqo9vnpfn//BUJT6bNCY4Ed9uOpSi0zyMuDVadIVArhWCk
+         Wc33ZTMMoOGZQ6phjWsrUfDopzY5Rf31D0aiFg3nPUyUNroSHDmcbgPCxDlpEJSMIn/y
+         0AtRyM02LsvEss1kHYtw6qengGN2Mak0KWDit2wtcsNibHfO4EEFsXNjK+YNLUSy99B5
+         EynTbzD208W7VwIMGm9I3X9XgSy7gza9snWlA/+fMiVAOiIOzjWj6nKIBJHOTz1iYUPF
+         M5IeOz+4Tp+MIhMbrry5ve+CVpJjPzupfysZUyxugJ9btO6yKQaUklHg4Jtyx0WSszej
+         jYdw==
+Arc-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=SGkVBFJl8hsNCkNIEAhjgLGLKHufWSn3Z6ju33KUyIs=;
+        fh=FHrYMPGqSew5CVbag5C1jExqzV5yA5worrt2e4cX/rY=;
+        b=iKXh+zJPr8ut8VMrMnmJPN5gHhl4o5Z6AdDys1DZcTyPuK6TMRC69pJ6TqEaBBFuV5
+         7rCr8+qoCxDx3jcLk6NLyQW3uuEPqRA1Tnk60/hHhl2rnpReaACgnTHQhcgPmvBpLIZ6
+         +KH5z0K9ibiFzN8kcq9FlY8ITH9ZUdlVpuF2qO0zt7QeW2x0gkq47w8JgQe6YMqONseg
+         OhtBgbF2QPr61le5yPGj6N25WTusZfB2xKWo5rIXHCb9Rv8y4ECy470QsmCuPJ+tc5uy
+         jO8ono5Hwln/q2NNYxcg/8srIQddre7vzysEbMcKHs23bJvpQnI3iOWIadTEVS45TY/J
+         Entw==;
+        darn=proton.me
+Arc-Authentication-Results: i=1; mx.google.com; arc=none
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chai-research.com; s=google; t=1794246250; x=1794851050; darn=proton.me;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=SGkVBFJl8hsNCkNIEAhjgLGLKHufWSn3Z6ju33KUyIs=;
+        b=ecuChn7U7d6/HU6SLz1KKaZfetgxCrTq7mqU0vxVvmsi2mZEkgR6OfjNT4PKdoJvHE
+         QcpXIpqnjrIVkzTfFmq6y2H5Y/6jZeS9oGhyQqIFod5upLYc1b+a42cyjLf9IdvFIjXN
+         mT1m82ajW3iBucuwRSmR1r2bb3HG2L1XupHGWRa+669yH5mTpOk1MYEYxOI3YOXIGLV7
+         hNMXRPePgGC+oK3JEr7CfldIbETseVPSyx0iHImWTCZZuDMNqPeAdUNaB8+94aTHAtr9
+         2Nw3NQmPbuFsBM4yMqK2k15EqSlEHsHI1bz0gVoE98Q+DqNjDX9Bkji8inyJ384RWui4
+         p+4A==
+X-Google-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1794246250; x=1794851050;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SGkVBFJl8hsNCkNIEAhjgLGLKHufWSn3Z6ju33KUyIs=;
+        b=dWdQhFJ/uCCs77+xulAPREs3E+3CBZOlDOkM1dZPzaQd5TqOYJK4+OW5/+d4Y4Svob
+         w7jgLSI/8nh+uJHIFoN+V3+HpsYCsUCQl4+DSt8Fj1KfLAjWRh4h32ZsJLk9A/2yzkQC
+         SfHrcBDfNK86AtJ9sqcz5VsMAi2qQFY1C+Mi/p9Ns+DmrzuEdWWzZXyFRpwtIjwqX75p
+         GzkWZTMsqiVRvEF3DU3VgnIxlhwS0vZyd9YjjGmMpoE4rwESVlOyIzmh8ME7TQdC5Cpt
+         XpT54/gjY8MjhZoElSlGiHZ6RwIeJbSFF2T7H6apshjftn77Y7WjOQErfFFrzbL5xWZ7
+         fwpg==
+X-Gm-Message-State: APuU4Z/1dooe8VwIHudBsGttU37EtzXaFSpyo6i11wBk5WvSjyDQL6lR
+ WHZ6XFgSouAEaSM+5DfCOkT10Ma40cwqLbgkQf8X0zalSitR6mQB1rIW0/11GW/XVp+OgaGrwtc
+ 9lZKDzblqJxYSKFlcEjTM2FuNKNlQ79HocbEb2ZE5IpnplkSbcxOEmYg=
+X-Gm-Gg: AYBFou2ydBKkyTY3fyxviQ9a7KvyBEwTKgNud0YjsxBpqFBcWB7csZEItsS8gH8BPPh
+ wnSuEMb5iw/hI2KLizUP/zF4JJoJb9eJsvWk8Jqr4AdijhGBoOLXvLXZA2vOv5hCIRJuu+W5mX6
+ YFoTW0Gz0O4ihK7GpYbXsCdxx/WtsJBwlHJk8b8XISNBpSrPlTD+K9Ce5LRz20HrEMNGfNMcuww
+ y+3Y1RsQbsB+dfADRJVXhazBRmtcPONwUguG1QM+m6RS6y17wPXKfLTmB7YyvyHhCHT9Wz3B5to
+ W7u1XST08EnT5wMCxqnZoFhZUEHR/BPj2z8pIso6HrH3lqqLVU/4kQBrjq9wpRqmmwmt/rp7hXg
+ ECV03hGjO6iPymEhVyc93B18hLuyu3MM5TEsfcyhI+gXDkYHaAdO9rmO8FyQoNa/F8rJd5pZsp1
+ Go/K951/1pw/4ziynp/uyzQWYAUwuTPjT6894ca306QGvXrqVmPCs0Lc9suz2/x8NcYId9mgWYD sSDLUwBhFnu
+X-Received: by 2002:a05:6808:c12e:b0:55b:f88d:6e8b with SMTP id
+ 5614622812f47-5683c9bb888mr297712b6e.13.1794246250525; Mon, 09 Nov 2026 09:44:10 -0800
+ (PST)
+Mime-Version: 1.0
+From: William Beauchamp <will@chai-research.com>
+Date: Mon, 09 Nov 2026 09:43:59 -0800
+X-Gm-Features: AclHuK-S22xC4KGgB_fJJHY0kTLzuykx2lc_lbtmq8jpURLHBQGYfwxOJ976jaY
+Message-Id: <CAFXSaC27Sv8qPqPmcGn9DS2hDidzZhqi9OuKYjAVBPYy+_KjYA@mail.gmail.com>
+Subject: CHAI Security
+To: n0ir.security@proton.me
+Content-Type: multipart/mixed;boundary=---------------------d8852034c6fc8d169ec85f3341cb6c81
+X-Pm-Spam: 0yezJI6cihyJeYR3pi42biOpJJvbmsCIeI1msjN3X3blJp7IjSlBITQ0iy0iOSNiwJPU
+ FzF8RUIFisAjOlISBRfT0FFJURlEDPlEViT6IwiMCilMUO0izfJCLGZiVdfdWmW5abIy6QJyekUE9p
+ 7IjtmlIYdWlh52XWbiUJoOih3RcYt2fulmZVZ095ldWwF9Zd8Vy2IDMDMxUIsOChm1IaxWfyB3M2Xv
+ 1VsZGijoIbFWpwNDbict0AyMj1jANMETuiQHcCLtJlsYWwzNXc9lwi9mcjIwoJtLCsWlYdVG4l9FdW
+ blJRpZGfmdbb9WkiwWZiOpJRmbnhG9bd9Ct0xWdWapxd1bmtWwYZUTth12cGbiwJwLCw3NXY0WiuAj
+ ODMzAE0MTzTcMNIDx2MjNjM0IJwLCw3NXY1WfzFmYSZ6I4wMCxDMMMQTx0MzNjM2EYyMzsjQMIBnfp
+ d3cGdoNRvX3o3BXaNXon5WajIwoAwLj2DYMNkD44UTODMwQI4MDsDEOIJn1u9lbWYl1oiIj02FdYh2
+ s0NXaXLlNRlbmwi1cd9Vz0l2d2YigwifSPFJUR8FziIFUnOisFpbWzF8bcJHfk9WbWZiwJtOisWlYM
+ B3yy0SLDM2IUxMDwS5MdICsh1mIWafxByM3y3BXbI2isAjOmIh1x0aW0XhZXV2tkVmYGZul9tZ1l2R
+ bbIC6ulmIGdsZF0b2121LbRHpulGb3ZhV1lbCzS1NbFWs9JCbSfiwFpbWzF8bcJHfvJHciY6I0sMHy
+ nNIaQWi2IiOWYyYY2MD2zAYYJTkzIDOTMjJRjNmimYYfX0=
+X-Pm-Origin: external
+X-Pm-Transfer-Encryption: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+X-Pm-Content-Encryption: on-delivery
+X-Pm-Spamscore: 0
+X-Pm-Spam-Action: inbox
+
+-----------------------d8852034c6fc8d169ec85f3341cb6c81
+Content-Type: multipart/related;boundary=---------------------49998cd2535e50e9f16110d9f4b72109
+
+-----------------------49998cd2535e50e9f16110d9f4b72109
+Content-Type: text/html;charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGRpdiBkaXI9Imx0ciI+SGV5IE5vaXIsIEkgc2F3IHlvdXIgZW1haWwgcmVnYXJkaW5nIGEgdnVs
+bmVyYWJpbGl0eSBpbiBvdXIgc3lzdGVtLiBQbGVhc2Ugc2hhcmUgdGhlIGRldGFpbHMhIFdlIHdp
+bGwgd29yayB0byBhZGRyZXNzIGl0IGFzIGZhc3QgYXMgcG9zc2libGUuIEFuZCBJIGNhbiBjb25m
+aXJtIHdlIG9mZmVyIGJvdW50aWVzLiA8YnI+PGJyPldpbGxpYW0gQmVhdWNoYW1wPGJyPkNFTyw8
+YnI+Q0hBSTwvZGl2Pgo=
+-----------------------49998cd2535e50e9f16110d9f4b72109--
+-----------------------d8852034c6fc8d169ec85f3341cb6c81--
